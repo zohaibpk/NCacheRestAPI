@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NCache.Common/NCache.Common.csproj" />
+    <Project Path="src/NCache.Enterprise.RestAPI/NCache.Enterprise.RestAPI.csproj" />
+    <Project Path="src/NCache.OpenSource.RestAPI/NCache.OpenSource.RestAPI.csproj" />
+  </Folder>
+</Solution>

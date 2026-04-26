@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCache Enterprise REST API</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <style>
+    :root {
+      --brand: #0a6ebd;
+      --brand-dark: #084e8a;
+    }
+    body { background: #f8f9fa; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+    }
+    .hero h1 { font-size: 2rem; font-weight: 700; }
+    .hero .badge-pill { background: rgba(255,255,255,0.2); border-radius: 50px; padding: 4px 14px; font-size: .8rem; }
+
+    .feature-card { border: none; border-radius: 12px; transition: box-shadow .2s; }
+    .feature-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+    .feature-icon { font-size: 1.8rem; color: var(--brand); }
+
+    #docs-tabs .nav-link { color: #555; font-weight: 500; }
+    #docs-tabs .nav-link.active { color: var(--brand); border-bottom: 3px solid var(--brand); }
+
+    #doc-content {
+      background: #fff;
+      border-radius: 0 0 12px 12px;
+      padding: 2rem;
+      min-height: 400px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    #doc-content pre { background: #1e1e2e; color: #cdd6f4; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+    #doc-content code { font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .88rem; }
+    #doc-content :not(pre) > code { background: #e8eaf6; color: #3949ab; padding: 2px 6px; border-radius: 4px; }
+    #doc-content h1, #doc-content h2 { border-bottom: 1px solid #e0e0e0; padding-bottom: .4rem; }
+    #doc-content h2 { margin-top: 2rem; }
+    #doc-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    #doc-content th { background: var(--brand); color: #fff; }
+    #doc-content th, #doc-content td { padding: 8px 12px; border: 1px solid #dee2e6; }
+    #doc-content tr:nth-child(even) { background: #f8f9fa; }
+
+    .spinner-area { display: flex; align-items: center; justify-content: center; min-height: 200px; }
+
+    footer { background: #212529; color: #adb5bd; padding: 1.5rem 0; font-size: .85rem; }
+    footer a { color: #74c0fc; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <i class="bi bi-lightning-charge-fill fs-1"></i>
+      <div>
+        <h1 class="mb-1">NCache Enterprise REST API</h1>
+        <span class="badge-pill me-2"><i class="bi bi-box me-1"></i>Enterprise SDK</span>
+        <span class="badge-pill me-2"><i class="bi bi-shield-check me-1"></i>JWT Auth</span>
+        <span class="badge-pill"><i class="bi bi-code-slash me-1"></i>.NET 8</span>
+      </div>
+    </div>
+    <p class="mb-3 opacity-75" style="max-width:640px">
+      A REST API wrapper for the <strong>Alachisoft NCache Enterprise SDK</strong> — exposes the full
+      NCache feature set (CRUD, bulk ops, tags, groups, administration) over HTTP for any language or platform.
+    </p>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="/swagger" class="btn btn-light btn-sm px-3">
+        <i class="bi bi-book me-1"></i>Swagger / OpenAPI
+      </a>
+      <a href="https://github.com/zohaibpk/ncache-rest-api" target="_blank" class="btn btn-outline-light btn-sm px-3">
+        <i class="bi bi-github me-1"></i>GitHub
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE CARDS -->
+<div class="container my-4">
+  <div class="row g-3">
+    <div class="col-sm-6 col-lg-3">
+      <div class="card feature-card h-100 p-3">
+        <div class="feature-icon mb-2"><i class="bi bi-database"></i></div>
+        <h6 class="fw-bold">CRUD &amp; Bulk</h6>
+        <p class="text-muted small mb-0">Get, Add, Insert, Remove, Contains — plus bulk variants for high-throughput scenarios.</p>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card feature-card h-100 p-3">
+        <div class="feature-icon mb-2"><i class="bi bi-tags"></i></div>
+        <h6 class="fw-bold">Tags &amp; Groups</h6>
+        <p class="text-muted small mb-0">Enterprise tag-based and group-based retrieval and removal.</p>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card feature-card h-100 p-3">
+        <div class="feature-icon mb-2"><i class="bi bi-shield-lock"></i></div>
+        <h6 class="fw-bold">JWT Auth</h6>
+        <p class="text-muted small mb-0">Connect once and receive a bearer token. NCache connections are pooled server-side.</p>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card feature-card h-100 p-3">
+        <div class="feature-icon mb-2"><i class="bi bi-clock-history"></i></div>
+        <h6 class="fw-bold">Expiry Options</h6>
+        <p class="text-muted small mb-0">Set Absolute or Sliding TTL per item, or store without expiry.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK START -->
+<div class="container mb-4">
+  <div class="card border-0 rounded-3 p-4" style="background:#e8f0fe">
+    <h5 class="fw-bold mb-3"><i class="bi bi-rocket-takeoff me-2 text-primary"></i>Quick Start</h5>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <p class="small fw-semibold mb-1">1. Connect &amp; get a token</p>
+        <pre class="m-0" style="font-size:.8rem">POST /api/auth/connect
+{
+  "cacheName": "MyCache",
+  "serverAddress": "localhost",
+  "serverPort": 9800
+}</pre>
+      </div>
+      <div class="col-md-6">
+        <p class="small fw-semibold mb-1">2. Use the token on every request</p>
+        <pre class="m-0" style="font-size:.8rem">GET /api/cache/{key}
+Authorization: Bearer &lt;token&gt;</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCS TABS -->
+<div class="container mb-5">
+  <h5 class="fw-bold mb-3"><i class="bi bi-journal-code me-2"></i>Client Documentation</h5>
+  <ul class="nav nav-tabs" id="docs-tabs">
+    <li class="nav-item"><button class="nav-link active" data-lang="overview"><i class="bi bi-info-circle me-1"></i>Overview</button></li>
+    <li class="nav-item"><button class="nav-link" data-lang="csharp">C#</button></li>
+    <li class="nav-item"><button class="nav-link" data-lang="java">Java</button></li>
+    <li class="nav-item"><button class="nav-link" data-lang="python">Python</button></li>
+    <li class="nav-item"><button class="nav-link" data-lang="javascript">JavaScript</button></li>
+    <li class="nav-item"><button class="nav-link" data-lang="php">PHP</button></li>
+    <li class="nav-item"><button class="nav-link" data-lang="go">Go</button></li>
+    <li class="nav-item"><button class="nav-link" data-lang="curl"><i class="bi bi-terminal me-1"></i>cURL</button></li>
+  </ul>
+  <div id="doc-content">
+    <div class="spinner-area"><div class="spinner-border text-primary"></div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span>NCache Enterprise REST API &mdash; Open Source by <a href="https://github.com/zohaibpk">zohaibpk</a></span>
+    <span>
+      <a href="https://github.com/zohaibpk/ncache-rest-api" class="me-3"><i class="bi bi-github me-1"></i>GitHub</a>
+      <a href="/swagger">Swagger UI</a>
+    </span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  const cache = {};
+
+  async function loadDoc(lang) {
+    const content = document.getElementById('doc-content');
+    if (cache[lang]) { content.innerHTML = cache[lang]; return; }
+
+    content.innerHTML = '<div class="spinner-area"><div class="spinner-border text-primary"></div></div>';
+    try {
+      const res = await fetch(`/api/docs/${lang}`);
+      if (!res.ok) throw new Error('Not found');
+      const { content: md } = await res.json();
+      cache[lang] = marked.parse(md);
+      content.innerHTML = cache[lang];
+    } catch {
+      content.innerHTML = '<div class="alert alert-warning m-3">Documentation not available.</div>';
+    }
+  }
+
+  document.getElementById('docs-tabs').addEventListener('click', e => {
+    const btn = e.target.closest('[data-lang]');
+    if (!btn) return;
+    document.querySelectorAll('#docs-tabs .nav-link').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    loadDoc(btn.dataset.lang);
+  });
+
+  loadDoc('overview');
+</script>
+</body>
+</html>
